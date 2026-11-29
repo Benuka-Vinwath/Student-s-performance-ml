@@ -139,8 +139,9 @@ def gradient_descent(
 
         bias = bias - learning_rate * db
 
-        # Calculate cost after updating parameters
-        cost = compute_cost(X, Y, weights, bias)
+        # Reuse this iteration's errors instead of a second forward pass;
+        # cost is therefore measured just before the update.
+        cost = np.mean(errors ** 2)
 
         cost_history.append(cost)
 
