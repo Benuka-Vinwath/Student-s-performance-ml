@@ -91,17 +91,10 @@ def predict(X, weights, bias):
 # 5. COST FUNCTION (MEAN SQUARED ERROR)
 # ==========================================
 
-def compute_cost(X, Y, weights, bias):
-
-    predictions = predict(X, weights, bias)
-
+# Takes predictions (not X) so callers that already predicted don't redo the forward pass.
+def compute_cost(predictions, Y):
     errors = predictions - Y
-
-    squared_errors = errors ** 2
-
-    mse = np.mean(squared_errors)
-
-    return mse
+    return errors @ errors / len(Y)
 
 
 # ==========================================
@@ -118,30 +111,21 @@ def gradient_descent(
 ):
 
     n = len(Y)
+    step = 2 * learning_rate / n  # hoisted: constant across iterations
+    weights = np.array(weights, dtype=float)  # copy, so in-place updates don't touch the caller's array
 
     cost_history = []
 
     for i in range(iterations):
 
-        # Calculate predictions
-        predictions = predict(X, weights, bias)
+        errors = predict(X, weights, bias) - Y
 
-        # Calculate prediction errors
-        errors = predictions - Y
-
-        # Calculate gradients
-        dw = (2 / n) * np.dot(X.T, errors)
-
-        db = (2 / n) * np.sum(errors)
-
-        # Update weights and bias
-        weights = weights - learning_rate * dw
-
-        bias = bias - learning_rate * db
+        weights -= step * (X.T @ errors)
+        bias -= step * errors.sum()
 
         # Reuse this iteration's errors instead of a second forward pass;
         # cost is therefore measured just before the update.
-        cost = np.mean(errors ** 2)
+        cost = errors @ errors / n
 
         cost_history.append(cost)
 
@@ -219,19 +203,9 @@ test_predictions = predict(
 )
 
 # Calculate Mean Squared Error
-train_mse = compute_cost(
-    X_train_scaled,
-    Y_train,
-    weights,
-    bias
-)
+train_mse = compute_cost(train_predictions, Y_train)
 
-test_mse = compute_cost(
-    X_test_scaled,
-    Y_test,
-    weights,
-    bias
-)
+test_mse = compute_cost(test_predictions, Y_test)
 
 # Calculate Root Mean Squared Error
 train_rmse = np.sqrt(train_mse)
