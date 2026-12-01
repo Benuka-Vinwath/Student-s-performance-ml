@@ -45,8 +45,6 @@ def gradient_descent(X, Y, w, b, learning_rate, iterations):
 
         # Display progress every 100 iterations
         if i % 100 == 0:
-            cost = compute_cost(X, Y, w, b)
-
             print(
                 f"Iteration {i}: "
                 f"w={w:.4f}, "
@@ -57,24 +55,20 @@ def gradient_descent(X, Y, w, b, learning_rate, iterations):
     return w, b,cost_history
 
 
-# Initial parameters
-w = 0.0
-b = 0.0
+# Demo only when run directly, so importing this module doesn't train a model.
+if __name__ == "__main__":
+    w, b, cost_history = gradient_descent(
+        X,
+        Y,
+        w=0.0,
+        b=0.0,
+        learning_rate=0.01,
+        iterations=2000
+    )
 
-# Train the model
-w, b ,cost_history= gradient_descent(
-    X,
-    Y,
-    w,
-    b,
-    learning_rate=0.01,
-    iterations=2000
-)
+    print("\nFinal parameters:")
+    print("Weight:", w)
+    print("Bias:", b)
 
-# Display final results
-print("\nFinal parameters:")
-print("Weight:", w)
-print("Bias:", b)
-
-print("\nFinal cost:")
-print(compute_cost(X, Y, w, b))
+    print("\nFinal cost:")
+    print(compute_cost(X, Y, w, b))
