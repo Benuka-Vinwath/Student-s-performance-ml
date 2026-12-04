@@ -70,5 +70,4 @@ if __name__ == "__main__":
     print("Weight:", w)
     print("Bias:", b)
 
-    print("\nFinal cost:")
-    print(compute_cost(X, Y, w, b))
+    
