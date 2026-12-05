@@ -105,7 +105,7 @@ print(f"Testing MSE: {test_mse:.4f}")
 
 
 # Display individual test predictions
-print("\n========== TEST PREDICTIONS ==========")
+
 
 for hours, actual, predicted in zip(
     X_test,
